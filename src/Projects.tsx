@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
-type Category = "games" | "websites" | "other";
+type Category = "games" | "websites" | "aiml";
 type Status = "complete" | "in-dev";
 
 interface Project {
@@ -15,7 +15,66 @@ interface Project {
 }
 
 const ALL_PROJECTS: Record<Category, Project[]> = {
+    websites: [
+    {
+      id: "w0",
+      title: "Event Management Portal",
+      desc: "A web portal that streamlines event approval workflows, built for the faculty of VIT Vellore.",
+      tags: ["Backend", "Express", "Docker"],
+      status: "complete",
+      icon: "⊞",
+    },
+    {
+      id: "w1",
+      title: "Responsive Form Builder",
+      desc: "Contributed to a drag-and-drop form builder with live preview, custom field types, and full responsiveness.",
+      tags: ["UI", "React"],
+      status: "complete",
+      icon: "☐",
+    },
+    {
+      id: "w2",
+      title: "Digital Circuit Simulator",
+      desc: "Helped develop an interactive logic gate simulator — place components, wire them up, and watch the circuit evaluate in real time.",
+      tags: ["Simulation", "Education", "Open Source Contribution"],
+      status: "complete",
+      icon: "⊛",
+    },
+    {
+      id: "w3",
+      title: "Arcade Hub",
+      desc: "A mini-games portal bringing multiple browser-based games under one roof with a unified UI and leaderboard.",
+      tags: ["Games", "Frontend"],
+      status: "complete",
+      icon: "◎",
+    },
+    {
+      id: "w4",
+      title: "In-Browser Navigator",
+      desc: "A website that emulates a browser experience — navigate between internal pages and open external URLs via a built-in search bar.",
+      tags: ["Browser", "Navigation"],
+      status: "complete",
+      icon: "⌬",
+    },
+    {
+      id: "w5",
+      title: "Cryptic Hunt App",
+      desc: "Contributed to a mobile-first treasure hunt app where players solve clues to progress through real-world locations.",
+      tags: ["Mobile", "App", "React Native"],
+      status: "complete",
+      icon: "◈",
+    },
+  ],
   games: [
+    {
+      id: "g8",
+      title: "City Builder: Life Mode",
+      desc: "Build and maintain a city whose health is directly tied to your real-life wellness habits. Complete health tasks to keep your city thriving.",
+      tags: ["Unity-Android Integration", "Wellness", "Simulation"],
+      status: "in-dev",
+      icon: "⌗",
+    },
+
     {
       id: "g1",
       title: "Pokémon Battle Engine",
@@ -24,14 +83,7 @@ const ALL_PROJECTS: Record<Category, Project[]> = {
       status: "complete",
       icon: "⚔",
     },
-    {
-      id: "g2",
-      title: "3D Obstacle Course",
-      desc: "A 3D obstacle course game — navigate through platforms, dodge hazards, and reach the finish line.",
-      tags: ["3D", "Platformer", "Physics"],
-      status: "complete",
-      icon: "◈",
-    },
+
     {
       id: "g3",
       title: "Minesweeper",
@@ -42,7 +94,7 @@ const ALL_PROJECTS: Record<Category, Project[]> = {
     },
     {
       id: "g4",
-      title: "Top-Down Story Game",
+      title: "Birthday Quest",
       desc: "A gentle top-down RPG set on a lush, green world. Talk to characters, complete small tasks, and explore.",
       tags: ["2D", "Top-Down", "Narrative"],
       status: "complete",
@@ -50,19 +102,11 @@ const ALL_PROJECTS: Record<Category, Project[]> = {
     },
     {
       id: "g5",
-      title: "Chicken Boss Brawler",
+      title: "Chicken Boss Brawl",
       desc: "Collect armor and power-ups scattered across the map, then face off against a surprisingly dangerous chicken boss.",
       tags: ["2D", "Top-Down", "Action"],
       status: "complete",
       icon: "⚡",
-    },
-    {
-      id: "g6",
-      title: "2D Platformer",
-      desc: "A side-scrolling 2D platformer with level design, movement mechanics, and obstacle challenges.",
-      tags: ["2D", "Platformer"],
-      status: "complete",
-      icon: "▲",
     },
     {
       id: "g7",
@@ -72,58 +116,9 @@ const ALL_PROJECTS: Record<Category, Project[]> = {
       status: "complete",
       icon: "⊹",
     },
-    {
-      id: "g8",
-      title: "City Builder: Life Mode",
-      desc: "Build and maintain a city whose health is directly tied to your real-life wellness habits. Complete health tasks to keep your city thriving.",
-      tags: ["City Builder", "Wellness", "Simulation"],
-      status: "in-dev",
-      icon: "⌗",
-    },
   ],
-  websites: [
-    {
-      id: "w1",
-      title: "Responsive Form Builder",
-      desc: "Contributed to a drag-and-drop form builder with live preview, custom field types, and full responsiveness.",
-      tags: ["Collaboration", "UI", "Web App"],
-      status: "complete",
-      icon: "☐",
-    },
-    {
-      id: "w2",
-      title: "Digital Circuit Simulator",
-      desc: "Helped develop an interactive logic gate simulator — place components, wire them up, and watch the circuit evaluate in real time.",
-      tags: ["Collaboration", "Simulation", "Education"],
-      status: "complete",
-      icon: "⊛",
-    },
-    {
-      id: "w3",
-      title: "Arcade Hub",
-      desc: "A mini-games portal bringing multiple browser-based games under one roof with a unified UI and leaderboard.",
-      tags: ["Games", "Frontend", "Web App"],
-      status: "complete",
-      icon: "◎",
-    },
-    {
-      id: "w4",
-      title: "In-Browser Navigator",
-      desc: "A website that emulates a browser experience — navigate between internal pages and open external URLs via a built-in search bar.",
-      tags: ["Collaboration", "Browser", "Navigation"],
-      status: "complete",
-      icon: "⌬",
-    },
-    {
-      id: "w5",
-      title: "Cryptic Hunt App",
-      desc: "Contributed to a mobile-first treasure hunt app where players solve clues to progress through real-world locations.",
-      tags: ["Collaboration", "Mobile", "App"],
-      status: "complete",
-      icon: "◈",
-    },
-  ],
-  other: [
+
+  aiml: [
     {
       id: "o1",
       title: "Weather Forecast LSTM",
@@ -140,6 +135,15 @@ const ALL_PROJECTS: Record<Category, Project[]> = {
       status: "complete",
       icon: "◫",
     },
+        {
+      id: "o3",
+      title: "AI Chatbot",
+      desc: "A chatbot trained on medical FAQs to provide instant responses to common health-related queries.",
+      tags: ["Python", "RAG", "NLP", "AI"],
+      status: "complete",
+      icon: "◫",
+    },
+
   ],
 };
 
@@ -152,9 +156,9 @@ interface FilterCategory {
 
 const CATEGORIES: FilterCategory[] = [
   { key: "all", label: "All" },
-  { key: "games", label: "Games" },
   { key: "websites", label: "Websites & Apps" },
-  { key: "other", label: "Other" },
+  { key: "games", label: "Games" },
+  { key: "aiml", label: "AI & ML" },
 ];
 
 export default function Projects() {
@@ -480,7 +484,6 @@ export default function Projects() {
               // onMouseLeave={() => setHoveredId(null)}
             >
               <div className="card-top">
-                <div className="card-icon">{project.icon}</div>
                 <div className="card-badges">
                   <span className="badge-cat">{project.category}</span>
                   {project.status === "in-dev" && (

@@ -434,15 +434,14 @@ export default function Home() {
           </h1>
           <p className={`hero-desc ${visible ? "show" : ""}`}>
             Aspiring software engineer with a passion for building things — from
-            polished web experiences to handcrafted game worlds. I write code
-            that works and worlds that breathe.
+            polished web experiences to handcrafted game worlds. 
           </p>
           <div className={`hero-tags ${visible ? "show" : ""}`}>
             <span className="tag accent">Software Engineering</span>
+            <span className="tag accent2">Backend Development</span>
             <span className="tag accent2">Game Development</span>
-            <span className="tag">UI / UX</span>
-            <span className="tag">React</span>
-            <span className="tag">TypeScript</span>
+            <span className="tag">Full Stack</span>
+            <span className="tag">AI/ML</span>
           </div>
           <div className={`hero-cta ${visible ? "show" : ""}`}>
             <button
